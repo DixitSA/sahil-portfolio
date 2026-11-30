@@ -29,9 +29,9 @@ export default function MotionSwitch({ className = "" }: { className?: string })
       aria-checked={on}
       onClick={toggle}
       suppressHydrationWarning
-      className={`motion-switch flex min-h-[44px] items-center gap-2 text-[15px] font-medium ${className}`}
+      className={`motion-switch group flex min-h-[44px] items-center gap-2 text-[15px] font-medium ${className}`}
     >
-      Motion <span className="switch-track" aria-hidden />
+      Motion <span className={`switch-track group-hover:!border-mark ${on ? "motion-safe:group-hover:[&::after]:![transform:translateX(12px)]" : "motion-safe:group-hover:[&::after]:![transform:translateX(2px)]"}`} aria-hidden />
     </button>
   );
 }

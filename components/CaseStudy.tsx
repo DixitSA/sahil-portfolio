@@ -229,7 +229,7 @@ export default function CaseStudy({ project }: { project: Project }) {
           project.repo && <p className="mt-14 text-ink-2">Source and details are on GitHub.</p>
         )}
 
-        <a href={`mailto:${profile.email}`} className="act mt-16 inline-flex min-h-11 items-center">
+        <a href={`mailto:${profile.email}`} className="btn mt-16 inline-flex min-h-11 items-center">
           Email me about {project.name}
         </a>
         <nav aria-label="Next case study" className="mt-16 md:mt-24">

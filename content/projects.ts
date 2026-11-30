@@ -234,7 +234,7 @@ export const projects: Project[] = [
       outcome: [
         "Same frozen inputs, same trade digest: 720 candles replayed twice, nine trades each run.",
         "A preregistered challenger rejected on the evidence: −2.19% versus −0.13% for passive BTC plus cash, after costs.",
-        "Three strategies paper-trading from independent simulated $1,000 wallets, with heartbeat checks.",
+        "3 strategies paper-trading from independent simulated $1,000 wallets, with heartbeat checks.",
         "48 automated tests that run from a fresh clone with no credentials.",
       ],
     },
