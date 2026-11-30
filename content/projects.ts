@@ -187,6 +187,59 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "quant-lab",
+    name: "Quant Lab",
+    tier: "featured",
+    status: "BUILD",
+    summary:
+      "A self-hosted research and paper-trading system for Kraken BTC/USD that only trusts a strategy after it beats cash and passive BTC on frozen, hashed data, after costs.",
+    result: "Replayed 720 frozen candles twice and got the same trade digest both times.",
+    answer: "same trade digest",
+    role: "Built the research pipeline, the paper-trading guards and the evidence ledger",
+    tags: ["Python", "Freqtrade", "SQLite", "Docker Compose", "systemd"],
+    repo: "https://github.com/DixitSA/quant-lab",
+    caseStudy: {
+      problem:
+        "Most trading backtests can't be trusted twice: inputs drift, costs get left out, and failed ideas quietly disappear. A strategy that looks good once has usually just been fitted to one window. The system had to make every result reproducible, compare it against doing nothing, and keep the losers on the record.",
+      sections: [
+        {
+          heading: "Freeze the inputs, then replay them",
+          body: [
+            "Each capture validates hourly Kraken candles, drops the candle still forming, and hashes both the raw response and the normalized data.",
+            "The first smoke test replayed 720 frozen candles twice with caching disabled. Both runs produced the same trade digest and nine closed trades, with a simulated loss of $20.49 after 0.80% fees per side.",
+          ],
+        },
+        {
+          heading: "Beat cash and passive BTC, after costs",
+          body: [
+            "Experiments are preregistered with their acceptance criteria before they run, and every result is measured against cash and a stake-matched passive BTC position, under modeled fees and adverse execution.",
+            "In the 2025 Donchian validation, widening the entry window from 20 to 72 hours cut trades from 108 to 48. The challenger returned −2.19% against −5.30% for the control and −0.13% for passive BTC plus cash, so it was rejected. The final holdout stayed unused.",
+          ],
+        },
+        {
+          heading: "AI proposes, a second model judges, neither trades",
+          body: [
+            "The backtests and forward research run without an LLM or API credentials. Only when the research library is exhausted does a bounded model call propose a declarative research rule, and a second model independently judges the proposal.",
+            "Review has no authority to place orders. Paper workers require dry-run mode with empty exchange credentials, and each strategy trades from its own simulated $1,000 wallet.",
+          ],
+        },
+        {
+          heading: "Rejected experiments stay on the record",
+          body: [
+            "A research ledger links lessons to experiment records by SHA-256 and checks new proposals against inputs that were already evaluated, so a failed idea can't be quietly retried as new.",
+            "48 automated tests cover the paper guards, the strategies and the research state machine, and they run from a fresh clone without market data or credentials.",
+          ],
+        },
+      ],
+      outcome: [
+        "Same frozen inputs, same trade digest: 720 candles replayed twice, nine trades each run.",
+        "A preregistered challenger rejected on the evidence: −2.19% versus −0.13% for passive BTC plus cash, after costs.",
+        "Three strategies paper-trading from independent simulated $1,000 wallets, with heartbeat checks.",
+        "48 automated tests that run from a fresh clone with no credentials.",
+      ],
+    },
+  },
+  {
     slug: "vibequeue",
     name: "VibeQueue",
     tier: "listed",
@@ -219,7 +272,7 @@ export const projects: Project[] = [
   },
 ];
 
-const FEATURED_ORDER = ["vazaar", "kaal", "mixxx-mcp"];
+const FEATURED_ORDER = ["vazaar", "quant-lab", "kaal", "mixxx-mcp"];
 
 export const featuredProjects: Project[] = projects
   .filter((project) => project.tier === "featured")

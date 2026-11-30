@@ -6,6 +6,7 @@ import type { Project } from "@/content";
 import AgentPipeline from "./AgentPipeline";
 import { BrowserFrame } from "./Frames";
 import KaalVisual from "./KaalVisual";
+import QuantPipeline from "./QuantPipeline";
 import VazaarPipeline from "./VazaarPipeline";
 
 const bySlug = (slug: string) => {
@@ -130,6 +131,7 @@ function MoreRow({ project }: { project: Project }) {
 
 export default function Work() {
   const vazaar = bySlug("vazaar");
+  const quant = bySlug("quant-lab");
   const kaal = bySlug("kaal");
   const mixxx = bySlug("mixxx-mcp");
 
@@ -163,6 +165,18 @@ export default function Work() {
               </div>
               <Links project={vazaar} className="lg:mt-auto" />
             </div>
+          </div>
+        </article>
+
+        <article className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12 lg:gap-x-6">
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <Title project={quant} className="t-plate-sm" />
+            <Facts project={quant} />
+            <Result project={quant} />
+            <Links project={quant} />
+          </div>
+          <div className="stage grid place-items-center p-6 sm:p-10 lg:col-span-7">
+            <QuantPipeline />
           </div>
         </article>
 

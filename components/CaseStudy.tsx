@@ -5,6 +5,7 @@ import type { Project } from "@/content/types";
 import { featuredProjects, profile } from "@/content";
 import { BrowserFrame, PhoneFrame } from "@/components/site/Frames";
 import AgentPipeline from "@/components/site/AgentPipeline";
+import QuantPipeline from "@/components/site/QuantPipeline";
 import VazaarPipeline from "@/components/site/VazaarPipeline";
 
 /** Splits on backticks; odd segments render as inline code. */
@@ -127,6 +128,12 @@ export default function CaseStudy({ project }: { project: Project }) {
         {!project.preview && project.slug === "mixxx-mcp" && (
           <div className="stage mt-16 flex items-center justify-center p-8 lg:p-12">
             <AgentPipeline />
+          </div>
+        )}
+
+        {!project.preview && project.slug === "quant-lab" && (
+          <div className="stage mt-16 flex items-center justify-center p-8 lg:p-12">
+            <QuantPipeline />
           </div>
         )}
 
