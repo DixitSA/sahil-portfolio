@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ArrowLeft } from "lucide-react";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import type { Project } from "@/content/types";
 import { featuredProjects, profile } from "@/content";
 import { BrowserFrame, PhoneFrame } from "@/components/site/Frames";
@@ -36,6 +36,8 @@ function withAnswer(summary: string, answer?: string): ReactNode {
     </>
   );
 }
+
+const fig = (line: string) => line.match(/^[^\d−$-]*([−-]?\$?\d[\d,.]*%?)/)?.[1];
 
 function hostOf(href?: string) {
   if (!href) return "";
@@ -81,7 +83,9 @@ export default function CaseStudy({ project }: { project: Project }) {
         </Link>
 
         <header>
-          <h1 className="t-hero-cs break-words">{project.name}</h1>
+          <ViewTransition name={`title-${project.slug}`} share="title-morph">
+            <h1 className="t-hero-cs break-words">{project.name}</h1>
+          </ViewTransition>
           <p className="t-lead mt-4 max-w-[52ch] text-ink-2">{project.summary}</p>
           <section aria-labelledby="tldr" className="mt-8 border-y border-rule py-6 lg:mt-12 lg:py-8">
             <h2 id="tldr" className="t-result">TL;DR</h2>
@@ -213,9 +217,9 @@ export default function CaseStudy({ project }: { project: Project }) {
               <h2 className="t-h2">Results</h2>
               <ul className="mt-8 border-t border-rule">
                 {cs.outcome.map((line, i) => (
-                  <li key={i} className="grid items-baseline gap-x-8 border-b border-rule py-5 text-ink md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-                    {/\d/.test(line) && <span className="t-ledger">{line.match(/\d[\d.,]*/)![0]}</span>}
-                    <span className="max-w-[60ch] md:col-start-2">{withCode(line)}</span>
+                  <li key={i} className="grid items-baseline gap-x-8 border-b border-rule py-5 text-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+                    {fig(line) && <span className="t-plate-sm">{fig(line)}</span>}
+                    <span className="max-w-[60ch] lg:col-start-2">{withCode(line)}</span>
                   </li>
                 ))}
               </ul>
@@ -236,10 +240,10 @@ export default function CaseStudy({ project }: { project: Project }) {
             >
               <span className="t-meta block">Next case study</span>
               <span className="mt-3 flex items-end justify-between gap-6">
-                <span className="t-mega break-words underline decoration-transparent decoration-2 [text-underline-offset:.12em] group-hover:decoration-ink">
+                <span className="t-mega break-words underline decoration-transparent decoration-2 [text-underline-offset:.12em] transition-transform duration-[calc(280ms*var(--motion-scale))] group-hover:translate-x-1 group-hover:decoration-ink group-focus-visible:translate-x-1 motion-reduce:translate-x-0!">
                   {next.name}
                 </span>
-                <ArrowRight aria-hidden className="nudge mb-2 h-8 w-8 shrink-0 text-ink" />
+                <ArrowRight aria-hidden className="mb-2 h-8 w-8 shrink-0 text-ink transition-transform duration-[calc(280ms*var(--motion-scale))] group-hover:translate-x-2 group-focus-visible:translate-x-2 motion-reduce:translate-x-0!" />
               </span>
             </Link>
           )}

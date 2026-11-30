@@ -73,6 +73,8 @@ p, li { text-wrap: pretty; }
 .switch-track { position: relative; width: 32px; height: 18px; border: 1.5px solid currentColor; border-radius: 9px; transition: background-color 180ms var(--ease-ui); }
 .switch-track::after { content: ""; position: absolute; top: 1.5px; left: 1.5px; width: 12px; height: 12px; border-radius: 6px; background: currentColor; transition: transform 180ms var(--ease-ui); }
 [aria-checked="true"] .switch-track::after { transform: translateX(14px); }
+.bg-contours :is(h1,h2,h3,h4,p,li,dt,dd,span,a), .halo { text-shadow: 0 0 2px var(--color-paper), 0 0 6px var(--color-paper), 0 0 12px var(--color-paper); }
+html[data-motion="off"] :is(.act,.link)::after, html[data-motion="off"] :is(.act,.link) { transition: none; }
 .hint-touch { display: none; }
 @media (pointer: coarse) { .hint-fine { display: none; } .hint-touch { display: inline; } }
 
@@ -80,17 +82,18 @@ p, li { text-wrap: pretty; }
 .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; font-weight: 600; background: var(--color-ink); color: var(--color-paper); }
 .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-mark); transform: scaleY(0); transform-origin: bottom; transition: transform calc(180ms * var(--motion-scale)) var(--ease-enter); }
 .on-field .btn { background: var(--color-on-field); color: var(--color-field); }
-.act, .link { color: var(--color-ink); font-weight: 600; padding-block: 4px 6px; background: linear-gradient(currentColor 0 0) left bottom / 100% 1.5px no-repeat; }
-.on-field :is(.act,.link) { color: var(--color-on-field); }
+.act, .link { position: relative; color: var(--color-ink); font-weight: 600; padding-block: 4px 6px; --ln: var(--color-mark); background: linear-gradient(var(--ln) 0 0) left bottom / 0 1.5px no-repeat, linear-gradient(currentColor 0 0) left bottom / 100% 1.5px no-repeat; transition: background-size calc(280ms * var(--motion-scale)) var(--ease-enter); }
+.act::after, .link::after { content: ""; position: absolute; right: -4px; bottom: -3px; width: 7px; height: 7px; box-sizing: border-box; border: 1.5px solid var(--ln); border-radius: 50%; scale: .4; opacity: 0; transition: scale calc(160ms * var(--motion-scale)) var(--ease-enter) calc(240ms * var(--motion-scale)), opacity calc(160ms * var(--motion-scale)) calc(240ms * var(--motion-scale)); }
+.on-field :is(.act,.link) { color: var(--color-on-field); --ln: var(--color-mark-on-field); }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover::before { transform: scaleY(1); }
   .on-field .btn::before { background: var(--color-mark-on-field); }
 }
-:is(.act,.link):is(:hover,:focus-visible) { background: linear-gradient(var(--color-mark) 0 0) left bottom / 100% 1.5px no-repeat, linear-gradient(var(--color-mark) 0 0) left calc(100% - 4.5px) / 100% 1.5px no-repeat; animation: draw calc(260ms * var(--motion-scale)) var(--ease-enter); }
-.on-field :is(.act,.link):is(:hover,:focus-visible) { background-image: linear-gradient(var(--color-mark-on-field) 0 0), linear-gradient(var(--color-mark-on-field) 0 0); }
+:is(.act,.link):is(:hover,:focus-visible) { background-size: 100% 1.5px, 100% 1.5px; }
+:is(.act,.link):is(:hover,:focus-visible)::after { scale: 1; opacity: 1; }
+:is(.act,.link):focus-visible { outline: 2px solid var(--color-mark); outline-offset: 4px; }
 :is(.act,.link) svg { transition: translate 150ms var(--ease-ui); }
-@media (prefers-reduced-motion: no-preference) { :is(.act,.link):is(:hover,:focus-visible) svg { translate: 3px; } :is(.act,.link):is(:hover,:focus-visible) svg.lucide-arrow-up-right { translate: 2px -2px; } }
-@keyframes draw { from { background-size: 0 1.5px, 0 1.5px; } }
+@media (prefers-reduced-motion: no-preference) { html:not([data-motion="off"]) :is(.act,.link):is(:hover,:focus-visible) svg { translate: 3px; } :is(.act,.link):is(:hover,:focus-visible) svg.lucide-arrow-up-right { translate: 2px -2px; } }
 .btn:active { transform: translateY(.5px); transition-duration: 90ms; }
 .nudge { transition: transform 150ms var(--ease-ui); }
 :is(a, button):hover .nudge { transform: translateX(3px); }
@@ -152,3 +155,9 @@ html[data-motion="off"] :is(.hl > span, .enter-fade) { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 }
+
+/* Title morph between a project title and its case-study h1: the old title vanishes at once so the two never overlap. */
+::view-transition-group(.title-morph) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+::view-transition-old(.title-morph) { animation: none; opacity: 0; }
+::view-transition-new(.title-morph) { animation: none; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration: 0s; } }

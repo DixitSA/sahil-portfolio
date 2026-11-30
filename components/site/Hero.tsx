@@ -26,7 +26,7 @@ export default function Hero() {
           <span className="hl"><span style={{ "--i": 1 } as React.CSSProperties}>Dixit</span></span>
         </h1>
 
-        <DescentPath className="absolute right-[var(--gut)] top-[136px] h-[112px] w-[34%] md:top-auto md:bottom-[96px] md:h-[min(40svh,420px)] md:w-[36%] lg:w-[34%]" />
+        <DescentPath className="absolute right-[calc(var(--gut)+8px)] top-[136px] h-[112px] w-[30%] md:top-auto md:bottom-[96px] md:h-[min(40svh,420px)] md:w-[36%] lg:w-[34%]" />
 
         <div className="mt-6 max-[359px]:mt-4 md:mt-auto md:max-w-[52%] md:pt-12 xl:max-w-[620px]">
           <p className="t-role enter-fade max-w-[30ch]" style={{ animationDelay: "360ms" }}>{profile.bio[0]}</p>
@@ -49,7 +49,8 @@ export default function Hero() {
         </div>
 
         <div className="absolute right-[var(--gut)] bottom-6 hidden items-center gap-5 md:flex">
-          <p className="t-meta bg-paper/85 px-2 py-1">
+          <p className="t-meta halo bg-paper/85 px-2 py-1">
+            A loss surface. The line is gradient descent.{" "}
             <span className="hint-fine">Move to bend the surface. Click to start a new descent.</span>
             <span className="hint-touch">Tap to start a new descent.</span>
           </p>

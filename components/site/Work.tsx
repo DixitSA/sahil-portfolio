@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { featuredProjects, listedProjects } from "@/content";
@@ -78,10 +79,9 @@ function Links({ project, className = "" }: { project: Project; className?: stri
   );
 }
 
-function Title({ project, className }: { project: Project; className: string }) {
-  return (
-    <h3 className={className}>{project.name}</h3>
-  );
+function Title({ project, className, morph }: { project: Project; className: string; morph?: boolean }) {
+  const h = <h3 className={className}>{project.name}</h3>;
+  return morph ? <ViewTransition name={`title-${project.slug}`} share="title-morph">{h}</ViewTransition> : h;
 }
 
 function MoreRow({ project }: { project: Project }) {
@@ -141,7 +141,7 @@ export default function Work() {
 
         <article className="mt-12 border-t border-rule pt-8 lg:mt-20 lg:pt-10">
           <div className="grid items-end gap-6 lg:grid-cols-12">
-            <Title project={vazaar} className="t-plate lg:col-span-7" />
+            <Title project={vazaar} className="t-plate lg:col-span-7" morph />
             <Facts project={vazaar} className="lg:col-span-4 lg:col-start-9" />
           </div>
           <div className="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-x-6">

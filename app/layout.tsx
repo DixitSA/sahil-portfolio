@@ -19,11 +19,12 @@ export const viewport: Viewport = {
 
 const description =
   "I put AI models to work and build the checks that make them hold up. Builder of Vazaar, Kaal and Mixxx MCP; open to AI strategy roles.";
-const title = "Sahil Dixit · Applied AI strategy";
+const title = "Sahil Dixit";
 
+// Every route sets its own title, so the default only ever shows on the 404.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: title, template: "%s · Sahil Dixit" },
+  title: { default: "Page not found · Sahil Dixit", template: "%s · Sahil Dixit" },
   description,
   alternates: { canonical: "/" },
   openGraph: { title, description, type: "website" },
