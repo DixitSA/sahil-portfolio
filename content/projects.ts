@@ -281,11 +281,7 @@ export const featuredProjects: Project[] = projects
 /** Projects that have a case study page under /work/[slug]. */
 export const caseStudyProjects: Project[] = projects.filter((project) => project.caseStudy);
 
-const LISTED_ORDER = ["vibequeue", "manifest", "polymarket-copytrader"];
-
-export const listedProjects: Project[] = projects
-  .filter((project) => project.tier === "listed")
-  .sort((a, b) => LISTED_ORDER.indexOf(a.slug) - LISTED_ORDER.indexOf(b.slug));
+export const listedProjects: Project[] = projects.filter((project) => project.tier === "listed");
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

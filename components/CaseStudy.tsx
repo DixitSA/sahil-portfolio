@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ArrowLeft } from "lucide-react";
-import { ViewTransition, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Project } from "@/content/types";
 import { featuredProjects, profile } from "@/content";
 import { BrowserFrame, PhoneFrame } from "@/components/site/Frames";
@@ -73,7 +73,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   ).filter(([, v]) => v);
 
   return (
-    <div className="pt-[96px] pb-24 lg:pt-[120px]">
+    <div className="pt-[140px] pb-24 md:pt-[96px] lg:pt-[120px]">
       <article className="wrap">
         <Link href="/#work" className="link mb-10 inline-flex min-h-11 items-center gap-2">
           <ArrowLeft size={16} aria-hidden />
@@ -81,9 +81,7 @@ export default function CaseStudy({ project }: { project: Project }) {
         </Link>
 
         <header>
-          <ViewTransition name={`title-${project.slug}`} share="title-morph">
-            <h1 className="t-hero-cs break-words">{project.name}</h1>
-          </ViewTransition>
+          <h1 className="t-hero-cs break-words">{project.name}</h1>
           <p className="t-lead mt-4 max-w-[52ch] text-ink-2">{project.summary}</p>
           <section aria-labelledby="tldr" className="mt-8 border-y border-rule py-6 lg:mt-12 lg:py-8">
             <h2 id="tldr" className="t-result">TL;DR</h2>
@@ -126,13 +124,13 @@ export default function CaseStudy({ project }: { project: Project }) {
         </header>
 
         {!project.preview && project.slug === "mixxx-mcp" && (
-          <div className="stage mt-16 flex items-center justify-center p-8 lg:p-12">
+          <div className="stage bg-contours mt-16 flex items-center justify-center p-8 sm:p-12">
             <AgentPipeline />
           </div>
         )}
 
         {!project.preview && project.slug === "quant-lab" && (
-          <div className="stage mt-16 flex items-center justify-center p-8 lg:p-12">
+          <div className="stage bg-contours mt-16 flex items-center justify-center p-8 sm:p-12">
             <QuantPipeline />
           </div>
         )}
@@ -215,8 +213,9 @@ export default function CaseStudy({ project }: { project: Project }) {
               <h2 className="t-h2">Results</h2>
               <ul className="mt-8 border-t border-rule">
                 {cs.outcome.map((line, i) => (
-                  <li key={i} className="max-w-[60ch] border-b border-rule py-5 text-ink">
-                    {withCode(line)}
+                  <li key={i} className="grid items-baseline gap-x-8 border-b border-rule py-5 text-ink md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+                    {/\d/.test(line) && <span className="t-ledger">{line.match(/\d[\d.,]*/)![0]}</span>}
+                    <span className="max-w-[60ch] md:col-start-2">{withCode(line)}</span>
                   </li>
                 ))}
               </ul>
@@ -237,11 +236,9 @@ export default function CaseStudy({ project }: { project: Project }) {
             >
               <span className="t-meta block">Next case study</span>
               <span className="mt-3 flex items-end justify-between gap-6">
-                <ViewTransition name={`title-${next.slug}`} share="title-morph">
-                  <span className="t-mega break-words underline decoration-transparent decoration-2 [text-underline-offset:.12em] group-hover:decoration-ink">
-                    {next.name}
-                  </span>
-                </ViewTransition>
+                <span className="t-mega break-words underline decoration-transparent decoration-2 [text-underline-offset:.12em] group-hover:decoration-ink">
+                  {next.name}
+                </span>
                 <ArrowRight aria-hidden className="nudge mb-2 h-8 w-8 shrink-0 text-ink" />
               </span>
             </Link>

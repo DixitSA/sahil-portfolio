@@ -7,7 +7,7 @@ export const roles: Role[] = [
     company: "Bank of America",
     title: "Strategy & Management Analyst",
     location: "Charlotte, NC",
-    period: "July 2025 – Present",
+    period: "July 2025 to Present",
     current: true,
     workstreams: [
       {
@@ -44,7 +44,7 @@ export const roles: Role[] = [
     company: "Capital One",
     title: "Business Analyst Intern, Retail Banking",
     location: "McLean, VA",
-    period: "June 2024 – August 2024",
+    period: "June 2024 to August 2024",
     current: false,
     bullets: [
       "Analyzed 10,000+ complaint logs and call records in SQL and Excel to pinpoint friction in external account linking.",
@@ -56,7 +56,7 @@ export const roles: Role[] = [
     company: "Alliant Insurance Services",
     title: "Benefits Analyst, Actuarial Sciences",
     location: "McLean, VA",
-    period: "June 2023 – December 2023",
+    period: "June 2023 to December 2023",
     current: false,
     bullets: [
       "Cut premiums by about 10% on average across 7 employer clients by analyzing healthcare claims in Excel pricing models.",
@@ -64,7 +64,3 @@ export const roles: Role[] = [
     ],
   },
 ];
-
-export function getRole(id: string): Role | undefined {
-  return roles.find((role) => role.id === id);
-}

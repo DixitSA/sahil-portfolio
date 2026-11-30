@@ -1,4 +1,3 @@
-import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { featuredProjects, listedProjects } from "@/content";
@@ -81,9 +80,7 @@ function Links({ project, className = "" }: { project: Project; className?: stri
 
 function Title({ project, className }: { project: Project; className: string }) {
   return (
-    <ViewTransition name={`title-${project.slug}`} share="title-morph">
-      <h3 className={className}>{project.name}</h3>
-    </ViewTransition>
+    <h3 className={className}>{project.name}</h3>
   );
 }
 
@@ -175,7 +172,7 @@ export default function Work() {
             <Result project={quant} />
             <Links project={quant} />
           </div>
-          <div className="stage grid place-items-center p-6 sm:p-10 lg:col-span-7">
+          <div className="stage bg-contours grid place-items-center p-8 sm:p-12 lg:col-span-7">
             <QuantPipeline />
           </div>
         </article>
@@ -191,7 +188,7 @@ export default function Work() {
           <article className="flex flex-col gap-6">
             <Title project={mixxx} className="t-plate-sm" />
             <Facts project={mixxx} className="lg:min-h-[100px]" />
-            <div className="stage grid place-items-center p-6 sm:h-[440px] sm:p-10">
+            <div className="stage bg-contours grid place-items-center p-8 sm:p-12">
               <AgentPipeline />
             </div>
             <Result project={mixxx} />

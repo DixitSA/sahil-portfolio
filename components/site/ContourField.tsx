@@ -16,15 +16,12 @@ float c=f(p)*14.;float g=abs(fract(c-.5)-.5);float fw=fwidth(c);
 float line=1.-smoothstep(.5*fw,1.5*fw,g);float major=step(mod(floor(c+.5),5.),.5);
 float a=line*mix(al.x,al.y,major);gl_FragColor=vec4(col*a,a);}`;
 
-const TONES = {
-  paper: { col: [0.086, 0.082, 0.075], al: [0.13, 0.3] },
-  field: { col: [0.957, 0.953, 0.937], al: [0.08, 0.2] },
-} as const;
+const TONE = { col: [0.086, 0.082, 0.075], al: [0.13, 0.3] } as const;
 
-/** Loss-surface contours plus the live descent. Host: the nearest [data-cf-host] (data-cf-intro="load" | "view").
+/** Loss-surface contours plus the live descent. Host: the nearest [data-cf-host].
  *  The noise term nz is visual only: it calibrates out while the first descent draws; the path is solved on the settled surface.
  *  html[data-motion="off"] (nav switch; the default under OS reduced motion) renders one settled frame and stops. */
-export default function ContourField({ tone, className = "" }: { tone: keyof typeof TONES; className?: string }) {
+export default function ContourField({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -40,11 +37,9 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
     host.classList.add("cf-armed");
 
     // WebGL is optional: without it the path still runs on the plain ground.
-    // The contact-band field (intro "view") defers context creation until it first intersects.
     let gl: WebGLRenderingContext | null = null;
     let ok = false, glTried = false;
     const U: Record<string, WebGLUniformLocation | null> = {};
-    const tc = TONES[tone];
     const initGL = () => {
       if (glTried) return;
       glTried = true;
@@ -59,16 +54,15 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
           const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
           for (const n of ["r", "O", "U", "b", "col", "al", "nz", "w[0]", "w[1]", "w[2]", "w[3]", "w[4]", "w[5]"]) U[n] = gl.getUniformLocation(pr, n);
-          gl.uniform3f(U.col, tc.col[0], tc.col[1], tc.col[2]); gl.uniform2f(U.al, tc.al[0], tc.al[1]);
+          gl.uniform3f(U.col, TONE.col[0], TONE.col[1], TONE.col[2]); gl.uniform2f(U.al, TONE.al[0], TONE.al[1]);
         }
       }
     };
-    const deferred = host.dataset.cfIntro === "view";
-    if (!deferred) initGL();
+    initGL();
 
     const geo = { ox: 0, oy: 0, u: 1 };
     const scale = Math.min(devicePixelRatio, 2) * 0.75;
-    let t = 0, last = performance.now(), driftUntil = 0, live = false, dirty = true, visible = !deferred;
+    let t = 0, last = performance.now(), driftUntil = 0, live = false, dirty = true, visible = true;
     let start: Pt = START;
     let nz = still() ? 0 : 1, nzStart = 0, nzMs = 1400;
     const bump = { x: 9, y: 9, tx: 9, ty: 9, a: 0, ta: 0 };
@@ -107,7 +101,7 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
       g.uniform4f(U.b, ...(hill() ?? [9, 9, 0, 0.12]));
       g.uniform1f(U.nz, nz);
       const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cf-alpha")) || 1;
-      g.uniform2f(U.al, tc.al[0] * k, tc.al[1] * k);
+      g.uniform2f(U.al, TONE.al[0] * k, TONE.al[1] * k);
       g.drawArrays(g.TRIANGLES, 0, 3);
       canvas.style.opacity = "1";
     };
@@ -151,11 +145,7 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
     const io = new IntersectionObserver(([en]) => {
       visible = en.isIntersecting;
       if (visible) {
-        if (!glTried) { initGL(); measure(); if (still()) settle(); }
         if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-      }
-      if (visible && host.dataset.cfIntro === "view" && !still() && !host.hasAttribute("data-landed") && en.intersectionRatio >= 0.35 && !host.classList.contains("cf-drawing")) {
-        timers.push(window.setTimeout(() => play(1400), 150));
       }
     }, { threshold: [0, 0.35] });
     io.observe(host);
@@ -172,7 +162,7 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
     window.addEventListener("tweak", onTweak);
 
     if (still()) settle();
-    else if (host.dataset.cfIntro !== "view") timers.push(window.setTimeout(() => play(1400), 700));
+    else timers.push(window.setTimeout(() => play(1400), 700));
 
     const frame = (now: number) => {
       if (!visible) { raf = 0; return; } // paused off-screen; the IO callback restarts it
@@ -202,7 +192,7 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
       host.classList.remove("cf-armed");
       gl?.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [tone]);
+  }, []);
 
   return <canvas ref={ref} aria-hidden className={`cf-canvas ${className}`} />;
 }

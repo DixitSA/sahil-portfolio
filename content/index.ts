@@ -23,6 +23,6 @@ export {
   getProject,
 } from "./projects";
 
-export { roles, getRole } from "./experience";
+export { roles } from "./experience";
 
-export { profile, githubUrl, githubHandle, linkedinHandle } from "./profile";
+export { profile, githubUrl } from "./profile";

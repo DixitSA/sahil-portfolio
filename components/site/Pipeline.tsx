@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { RotateCw } from "lucide-react";
 
 export interface PipelineNode {
@@ -11,7 +11,7 @@ export interface PipelineNode {
 
 interface PipelineProps {
   nodes: PipelineNode[];
-  sequence: number[];
+  sequence?: number[];
   loop?: { from: number; to: number; label: string };
   label: string;
 }
@@ -23,7 +23,8 @@ const STEP_MS = 700;
  * then rests on the last step.
  * Server render and reduced motion: static, last node active.
  */
-export default function Pipeline({ nodes, sequence, loop, label }: PipelineProps) {
+export default function Pipeline({ nodes, sequence: seq, loop, label }: PipelineProps) {
+  const sequence = useMemo(() => seq ?? nodes.map((_, i) => i), [seq, nodes]);
   const ref = useRef<HTMLOListElement>(null);
   const [pos, setPos] = useState(sequence.length - 1); // index into sequence
   const active = sequence[pos];
@@ -71,8 +72,8 @@ export default function Pipeline({ nodes, sequence, loop, label }: PipelineProps
             <div className={`relative z-10 flex items-center justify-center h-6`}>
               <span
                 aria-hidden
-                className={`block h-2.5 w-2.5 border-[1.5px] transition-colors duration-200 ${
-                  node.gate ? "border-mark" : "border-ink-3"
+                className={`block h-2.5 w-2.5 transition-colors duration-200 ${
+                  node.gate ? "rounded-full border-2 border-mark" : "border-[1.5px] border-ink-3"
                 } ${on ? (node.gate ? "bg-mark" : "bg-ink border-ink") : "bg-sheet"}`}
               />
             </div>

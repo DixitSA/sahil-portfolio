@@ -54,9 +54,3 @@ export const profile: Profile = {
 export const githubUrl: string = profile.github.startsWith("http")
   ? profile.github
   : `https://github.com/${profile.github.replace(/^@/, "")}`;
-
-/** Same value without the scheme, for display. */
-export const githubHandle: string = githubUrl.replace(/^https?:\/\//, "");
-
-/** LinkedIn without scheme or "www.", for display. */
-export const linkedinHandle: string = profile.linkedin.replace(/^https?:\/\/(www\.)?/, "");
