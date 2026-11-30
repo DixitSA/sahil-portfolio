@@ -2,8 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ArrowLeft } from "lucide-react";
 import { ViewTransition, type ReactNode } from "react";
 import type { Project } from "@/content/types";
-import { featuredProjects } from "@/content";
-import ReadingProgress from "@/components/site/ReadingProgress";
+import { featuredProjects, profile } from "@/content";
 import { BrowserFrame, PhoneFrame } from "@/components/site/Frames";
 import AgentPipeline from "@/components/site/AgentPipeline";
 import VazaarPipeline from "@/components/site/VazaarPipeline";
@@ -62,65 +61,67 @@ export default function CaseStudy({ project }: { project: Project }) {
   const ph = project.previewSize?.h ?? 800;
   const landscape = pw > ph;
   const isKaal = project.slug === "kaal";
-  const secondary = "btn btn-secondary";
+  const facts = (
+    [
+      ["Outcome", project.result ? withAnswer(project.result, project.answer) : cs?.outcome[0]],
+      ["Role", project.role],
+      ["When", project.timeframe],
+      ["Stack", project.tags.join(", ")],
+      ["Status", live ? "Live" : "In build"],
+    ] as [string, ReactNode][]
+  ).filter(([, v]) => v);
 
   return (
-    <div className="pt-[120px] pb-24">
-      <ReadingProgress />
+    <div className="pt-[96px] pb-24 lg:pt-[120px]">
       <article className="wrap">
         <Link href="/#work" className="link mb-10 inline-flex min-h-11 items-center gap-2">
           <ArrowLeft size={16} aria-hidden />
-          All projects
+          All work
         </Link>
 
         <header>
           <ViewTransition name={`title-${project.slug}`} share="title-morph">
             <h1 className="t-hero-cs break-words">{project.name}</h1>
           </ViewTransition>
-          <p className="t-lead mt-6 max-w-[40ch] text-ink">
-            {withAnswer(project.summary, project.answer)}
-          </p>
-          {project.angle && <p className="mt-3 max-w-[60ch] text-ink-2">{project.angle}</p>}
-          <p className="t-meta mt-6 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span
-              aria-hidden
-              className={`h-2 w-2 ${live ? "bg-field" : "border border-ink-3"}`}
-            />
-            <span>{live ? "Live" : "In build"}</span>
-            <span aria-hidden>·</span>
-            {project.tags.map((tag, i) => (
-              <span key={tag} className="t-mono">
-                {tag}
-                {i < project.tags.length - 1 ? "," : ""}
-              </span>
-            ))}
-          </p>
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {project.href && (
-              <li>
-                <a href={project.href} target="_blank" rel="noopener noreferrer" className={secondary}>
-                  Visit the live site
-                  <ArrowUpRight size={16} aria-hidden />
-                </a>
-              </li>
-            )}
-            {project.repo && (
-              <li>
-                <a href={project.repo} target="_blank" rel="noopener noreferrer" className={secondary}>
-                  View the source
-                  <ArrowUpRight size={16} aria-hidden />
-                </a>
-              </li>
-            )}
-            {isKaal && (
-              <li>
-                <Link href="/kaal" className={secondary}>
-                  Run the live engine
-                  <ArrowRight size={16} aria-hidden className="nudge" />
-                </Link>
-              </li>
-            )}
-          </ul>
+          <p className="t-lead mt-4 max-w-[52ch] text-ink-2">{project.summary}</p>
+          <section aria-labelledby="tldr" className="mt-8 border-y border-rule py-6 lg:mt-12 lg:py-8">
+            <h2 id="tldr" className="t-result">TL;DR</h2>
+            <dl
+              className="mt-4 grid gap-y-3 lg:mt-5 lg:grid-cols-[minmax(0,2fr)_repeat(var(--n),minmax(0,1fr))] lg:gap-x-8"
+              style={{ "--n": facts.length - 1 } as React.CSSProperties}
+            >
+              {facts.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[80px_1fr] items-baseline gap-x-3 lg:block">
+                  <dt className="t-meta">{k}</dt>
+                  <dd className={`lg:mt-1 ${k === "Outcome" ? "text-ink" : "text-ink-2"}`}>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {project.href && (
+                <li className="max-sm:w-full">
+                  <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn max-sm:w-full">
+                    Visit the live site
+                    <ArrowUpRight size={16} aria-hidden />
+                  </a>
+                </li>
+              )}
+              {project.repo && (
+                <li>
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" className="act">
+                    View the source ↗
+                  </a>
+                </li>
+              )}
+              {isKaal && (
+                <li>
+                  <Link href="/kaal" className="act">
+                    Run the live engine
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </section>
         </header>
 
         {!project.preview && project.slug === "mixxx-mcp" && (
@@ -180,12 +181,13 @@ export default function CaseStudy({ project }: { project: Project }) {
             </div>
 
             <div>
+              <h2 className="t-h2 mb-8">Decisions</h2>
               {cs.sections.map((s) => (
                 <section
                   key={s.heading}
                   className="grid gap-8 border-t border-rule py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] md:gap-16 md:py-16"
                 >
-                  <h2 className="t-result self-start md:sticky md:top-24">{s.heading}</h2>
+                  <h3 className="t-result self-start md:sticky md:top-24">{s.heading}</h3>
                   <div className="max-w-[60ch] space-y-5">
                     {s.body.map((para, j) => (
                       <p key={j} className="text-ink-2">
@@ -217,7 +219,10 @@ export default function CaseStudy({ project }: { project: Project }) {
           project.repo && <p className="mt-14 text-ink-2">Source and details are on GitHub.</p>
         )}
 
-        <nav aria-label="Next case study" className="mt-24 md:mt-32">
+        <a href={`mailto:${profile.email}`} className="act mt-16 inline-flex min-h-11 items-center">
+          Email me about {project.name}
+        </a>
+        <nav aria-label="Next case study" className="mt-16 md:mt-24">
           {next && next.slug !== project.slug && (
             <Link
               href={`/work/${next.slug}`}

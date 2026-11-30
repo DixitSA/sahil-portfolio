@@ -29,8 +29,9 @@ export interface Evidence {
   /** Substring of `result` that gets the double underline. */
   answer: string;
   method: string;
-  where: string;
-  group: "ai" | "analysis";
+  /** Id of the Role this result came from. */
+  role: string;
+  program?: string;
 }
 
 export interface Project {
@@ -40,10 +41,12 @@ export interface Project {
   status: ProjectStatus;
   /** One line, used in list rows and spotlight. */
   summary: string;
-  /** Verbatim substring of `summary`: the result figure. */
+  /** One sentence with a number. */
+  result?: string;
+  /** Verbatim substring of `result`: the figure. */
   answer?: string;
-  /** The AI-pipeline note (Vazaar chapter 2). */
-  aiNote?: string;
+  role?: string;
+  timeframe?: string;
   tags: string[];
   /** Live product URL, if shipped. */
   href?: string;
@@ -53,8 +56,6 @@ export interface Project {
   preview?: string;
   /** Intrinsic pixel size of `preview`. Required to avoid layout shift. */
   previewSize?: { w: number; h: number };
-  /** Why a growth team would care. One sentence. */
-  angle?: string;
   /** Present only when tier === "featured". */
   caseStudy?: CaseStudy;
 }
@@ -97,11 +98,6 @@ export interface Profile {
     graduated: string;
   };
   evidence: Evidence[];
-  /**
-   * "What I'm working on" tile. Freshness is the one thing a static
-   * portfolio cannot fake.
-   */
-  now?: { updated: string; items: string[] };
   skills: { group: string; items: string[] }[];
 }
 

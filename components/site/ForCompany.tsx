@@ -22,7 +22,7 @@ export default function ForCompany() {
 
   return (
     <p className="t-meta mb-5 flex items-center gap-2 text-ink-2">
-      <span aria-hidden className="h-2 w-2 bg-mark" />
+      <span aria-hidden className="h-2 w-2 bg-ink" />
       Prepared for {label}
     </p>
   );

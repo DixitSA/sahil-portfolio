@@ -21,12 +21,16 @@ export async function generateMetadata({
   if (!project || !project.caseStudy) return { title: "Not found" };
 
   const title = project.name;
+  const full = project.result ?? project.summary;
+  const description = full.length > 160 ? `${full.slice(0, 157)}...` : full;
   return {
     title,
-    description: project.summary,
+    description,
+    alternates: { canonical: `/work/${slug}` },
     openGraph: {
       title,
-      description: project.summary,
+      description,
+      images: "/opengraph-image",
       type: "article",
     },
   };

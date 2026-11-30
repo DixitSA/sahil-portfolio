@@ -2,8 +2,8 @@ import type { Project } from "./types";
 
 /**
  * Featured projects get a large card and a case study. Listed projects are
- * rows; a listed project may still carry a case study (Axira), in which case
- * its row links to it.
+ * rows; a listed project may still carry a case study, in which case its row
+ * links to it.
  *
  * Featured set matches the 2026 resume: Vazaar and the MCP server, plus Kaal,
  * which has a live engine demo on this site.
@@ -15,13 +15,12 @@ export const projects: Project[] = [
     tier: "featured",
     status: "LIVE",
     summary:
-      "Research platform for commercial P&C underwriting software: a catalog of 170+ solutions, researched with AI and checked before anything is published.",
-    answer: "170+ solutions",
-    aiNote:
-      "Research drafting runs offline. A separate, lower-cost model reviews each draft as an independent judge, with at most two revision rounds, and a deterministic publication gate checks the recorded judgment before anything ships. The live product makes no runtime model calls.",
+      "Research platform for commercial P&C underwriting software, researched with AI and checked before anything is published.",
+    result:
+      "A research corpus of 174 underwriting solutions from 153 companies, where AI drafts, a second model reviews and code decides what ships.",
+    answer: "174 underwriting solutions",
+    role: "Built the whole funnel: free catalog, paid tier, accounts and analytics",
     tags: ["TypeScript", "Astro", "Supabase", "Stripe"],
-    angle:
-      "I built the whole funnel: a free searchable catalog, a $49-a-month introductory tier with email-code accounts and Stripe checkout, an enterprise request form, and its own analytics endpoint.",
     href: "https://vazaar-site.vercel.app",
     // Repository is private, so no source link is shown.
     preview: "/previews/vazaar-product.jpg",
@@ -68,71 +67,16 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "axira",
-    name: "Axira",
-    tier: "listed",
-    status: "LIVE",
-    summary:
-      "Multi-agent outreach automation: three LLM agents for research, drafting and follow-up, and nothing sends until a person approves it.",
-    tags: ["Python", "LLM agent orchestration", "Self-hosted Linux"],
-    // Added back at the owner's request. Flagged twice and worth repeating:
-    // this URL currently resolves to a Next.js/Prisma operations dashboard for
-    // trade businesses, not the Python multi-agent system described above. It
-    // is also the URL printed on the resume, so the two are at least
-    // consistent. Repoint both once the real source is public.
-    repo: "https://github.com/DixitSA/axira-lite",
-    caseStudy: {
-      problem:
-        "Outreach breaks into three jobs that need different things from a model. Research rewards breadth and tolerates being wrong. Drafting rewards voice and cannot be wrong about facts. Follow-up rewards restraint. A single prompt doing all three does each one badly, and the failure is silent: the output still reads like English, so nothing alerts you that the research step hallucinated the premise the draft is built on.",
-      sections: [
-        {
-          heading: "Three agents, not one prompt",
-          body: [
-            "The pipeline splits into a research agent, a drafting agent, and a follow-up agent. Each gets its own instructions, its own success criteria, and its own output shape.",
-            "The cost is real. Three agents means three points of failure, three sets of prompts to maintain, and handoff contracts between stages that a single prompt would not need. The payoff is that a bad research result is visible as a bad research result, before it becomes a confident, wrong email.",
-          ],
-        },
-        {
-          heading: "The approval gate is a product decision, not a safety blanket",
-          body: [
-            "Nothing sends without a human approving it. That caps throughput at the rate a person can read, which is the exact thing full autonomy would have removed.",
-            "It was the right trade for outreach specifically. The downside of a wrong send is not a retry, it is a burned contact and a reputation cost that does not reverse. Automation buys the drafting time, which was the expensive part. It does not buy the judgment.",
-          ],
-        },
-        {
-          heading: "A headless home server instead of a cloud bill",
-          body: [
-            "The orchestration runs on a headless Linux box on the home network. Marginal infrastructure cost is roughly $0, against a per-hour cloud instance that would have idled between runs.",
-            "This is a batch workload with no external users and no uptime obligation, so the usual arguments for managed hosting do not apply. The tradeoff is accepted honestly: no autoscaling, no managed failover, and recovery is manual. For a pipeline that runs on a schedule and has one operator, that is affordable.",
-          ],
-        },
-        {
-          heading: "Python because the work is glue",
-          body: [
-            "Most of the code is not model calls. It is parsing, retry handling, state between stages, and the plumbing that lets a stage fail without taking the run with it.",
-            "Python kept that layer short and kept the agent definitions readable as configuration rather than as framework ceremony.",
-          ],
-        },
-      ],
-      outcome: [
-        "3 specialized LLM agents running research, drafting, and follow-up in a single pipeline.",
-        "Human-in-the-loop approval gate on every outbound message. Zero unreviewed sends.",
-        "~$0 marginal infrastructure cost. Self-hosted on a headless home server.",
-        "Status: LIVE and in regular use.",
-      ],
-    },
-  },
-  {
     slug: "kaal",
     name: "Kaal",
     tier: "featured",
     status: "LIVE",
     summary:
-      "Vedic astrology decision app shipped to production web and iOS. Deterministic chart computation, 277 commits.",
+      "Vedic astrology decision app with a deterministic chart engine, live on the web and iOS.",
+    result:
+      "Shipped to the web and iOS from one codebase in 277 commits; identical inputs always produce identical output, verified by fixture-backed tests.",
     answer: "277 commits",
     tags: ["Next.js", "TypeScript", "Python", "Capacitor"],
-    angle:
-      "It ships with magic-link sign-in and Stripe checkout, and went to market through a niche community instead of paid acquisition.",
     href: "https://getkaal.com",
     repo: "https://github.com/DixitSA/kaal",
     preview: "/previews/kaal-dashboard.png",
@@ -195,11 +139,12 @@ export const projects: Project[] = [
     tier: "featured",
     status: "BUILD",
     summary:
-      "An MCP server exposing 33 tools that let an LLM agent run multi-step DJ work in Mixxx: beat-timed transitions, mashup matching and set planning, with job queuing and automated tests.",
-    answer: "33 tools",
+      "An MCP server that lets an LLM agent run multi-step DJ work in Mixxx, with job queuing and automated tests.",
+    result:
+      "33 narrow MCP tools let an LLM agent plan and run beat-timed transitions, and an evaluator checks each recording for clipping and harmonic clashes.",
+    answer: "33 narrow MCP tools",
+    role: "Created the MCP server",
     tags: ["Python", "Model Context Protocol", "MIDI", "Audio analysis"],
-    angle:
-      "Agent tooling with guardrails: narrow tools, a job queue that lands on the beat, and an evaluator that checks a transition before anyone trusts it.",
     // Repository is private, so no source link is shown.
     caseStudy: {
       problem:
@@ -283,7 +228,7 @@ export const featuredProjects: Project[] = projects
 /** Projects that have a case study page under /work/[slug]. */
 export const caseStudyProjects: Project[] = projects.filter((project) => project.caseStudy);
 
-const LISTED_ORDER = ["axira", "vibequeue", "manifest", "polymarket-copytrader"];
+const LISTED_ORDER = ["vibequeue", "manifest", "polymarket-copytrader"];
 
 export const listedProjects: Project[] = projects
   .filter((project) => project.tier === "listed")

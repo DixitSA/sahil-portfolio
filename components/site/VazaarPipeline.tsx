@@ -3,7 +3,7 @@ import Pipeline from "./Pipeline";
 const NODES = [
   { name: "Draft", sub: "A model writes the research, offline" },
   { name: "Judge", sub: "A second, cheaper model checks every draft" },
-  { name: "Gate", sub: "Code, not a model, decides what gets published", gate: true },
+  { name: "Gate", sub: "Deterministic code decides what gets published", gate: true },
   { name: "Live catalog", sub: "The site itself never calls a model" },
 ];
 const SEQUENCE = [0, 1, 0, 1, 2, 3];

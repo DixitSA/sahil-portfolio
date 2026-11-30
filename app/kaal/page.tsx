@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import KaalApp from "@/components/kaal/KaalApp";
-import { playfair, quattrocento } from "@/app/fonts";
+import { playfair, quattrocento } from "./fonts";
 
 export const metadata: Metadata = {
   title: "Kaal live demo",
   description: "Compute a real Vedic birth chart with Kaal's production engine.",
+  alternates: { canonical: "/kaal" },
 };
 
 export default function Page() {

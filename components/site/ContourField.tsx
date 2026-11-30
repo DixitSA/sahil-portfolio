@@ -44,6 +44,7 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
     let gl: WebGLRenderingContext | null = null;
     let ok = false, glTried = false;
     const U: Record<string, WebGLUniformLocation | null> = {};
+    const tc = TONES[tone];
     const initGL = () => {
       if (glTried) return;
       glTried = true;
@@ -58,7 +59,6 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
           const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
           for (const n of ["r", "O", "U", "b", "col", "al", "nz", "w[0]", "w[1]", "w[2]", "w[3]", "w[4]", "w[5]"]) U[n] = gl.getUniformLocation(pr, n);
-          const tc = TONES[tone];
           gl.uniform3f(U.col, tc.col[0], tc.col[1], tc.col[2]); gl.uniform2f(U.al, tc.al[0], tc.al[1]);
         }
       }
@@ -106,6 +106,8 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
       wellsAt(t).forEach((w, i) => g.uniform4f(U[`w[${i}]`], ...w));
       g.uniform4f(U.b, ...(hill() ?? [9, 9, 0, 0.12]));
       g.uniform1f(U.nz, nz);
+      const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cf-alpha")) || 1;
+      g.uniform2f(U.al, tc.al[0] * k, tc.al[1] * k);
       g.drawArrays(g.TRIANGLES, 0, 3);
       canvas.style.opacity = "1";
     };
@@ -121,7 +123,7 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
       timers.push(window.setTimeout(() => {
         host.setAttribute("data-landed", "");
         host.classList.add("cf-ring-on", "cf-live");
-        live = true; driftUntil = performance.now() + 5000; dirty = true;
+        live = true; driftUntil = performance.now() + 300; dirty = true;
       }, ms));
     };
 
@@ -166,6 +168,8 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
     };
     const onMotion = () => { if (still()) settle(); else dirty = true; };
     window.addEventListener("motionchange", onMotion);
+    const onTweak = () => { dirty = true; };
+    window.addEventListener("tweak", onTweak);
 
     if (still()) settle();
     else if (host.dataset.cfIntro !== "view") timers.push(window.setTimeout(() => play(1400), 700));
@@ -194,6 +198,7 @@ export default function ContourField({ tone, className = "" }: { tone: keyof typ
       cancelAnimationFrame(raf); timers.forEach(clearTimeout); ro.disconnect(); io.disconnect();
       host.removeEventListener("pointermove", onMove); host.removeEventListener("pointerleave", onLeave); host.removeEventListener("click", onClick);
       window.removeEventListener("motionchange", onMotion);
+      window.removeEventListener("tweak", onTweak);
       host.classList.remove("cf-armed");
       gl?.getExtension("WEBGL_lose_context")?.loseContext();
     };

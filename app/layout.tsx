@@ -1,39 +1,33 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
-import { hubot, mona, jetbrains } from "./fonts";
+import { hubot, mona } from "./fonts";
 
 import JsonLd from "@/components/JsonLd";
-import SmoothScroll from "@/components/site/SmoothScroll";
 import Nav from "@/components/site/Nav";
+
+// Dev-only tweak bar. The literal NODE_ENV check lets the bundler drop it from production builds.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const DevTools: React.ComponentType | null = process.env.NODE_ENV === "production" ? null : require("@/components/dev/DevTools").default;
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F4F3EF",
+  themeColor: "#FFFFFF",
 };
 
 const description =
-  "Applied AI strategy, hands-on: a governed Copilot workflow adopted teamwide at Bank of America, AI model calibration and risk review, and Vazaar, where AI drafts the research, a second model judges it and a deterministic gate decides what ships.";
+  "I put AI models to work and build the checks that make them hold up. Builder of Vazaar, Kaal and Mixxx MCP; open to AI strategy roles.";
+const title = "Sahil Dixit · Applied AI strategy";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Sahil Dixit · Applied AI that holds up",
-    template: "%s · Sahil Dixit",
-  },
+  title: { default: title, template: "%s · Sahil Dixit" },
   description,
-  openGraph: {
-    title: "Sahil Dixit · Applied AI that holds up",
-    description,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sahil Dixit · Applied AI that holds up",
-    description,
-  },
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
@@ -45,7 +39,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${hubot.variable} ${mona.variable} ${jetbrains.variable}`}
+      className={`${hubot.variable} ${mona.variable}`}
     >
       <head>
         <script
@@ -60,9 +54,9 @@ export default function RootLayout({
         <a href="#main" className="skip-to-content">
           Skip to content
         </a>
-        <SmoothScroll />
         <Nav />
         <main id="main">{children}</main>
+        {DevTools && <DevTools />}
       </body>
     </html>
   );

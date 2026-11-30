@@ -1,82 +1,60 @@
 import { Suspense } from "react";
-import { ArrowDown } from "lucide-react";
-import { profile } from "@/content";
+import { ArrowRight } from "lucide-react";
+import { profile, roles } from "@/content";
 import ContourField from "./ContourField";
 import DescentPath from "./DescentPath";
 import ForCompany from "./ForCompany";
-import { BrowserFrame } from "./Frames";
+import MotionSwitch from "./MotionSwitch";
 
-const LINES = ["Put AI to work.", "Check its work.", "Ship what passes."];
-
-const CONTEXT =
-  "Now: Strategy & Management Analyst at Bank of America, Charlotte. Before: Capital One, Alliant Insurance Services.";
+const now = roles.find((r) => r.current)!;
 
 export default function Hero() {
   return (
     <section
       data-cf-host
       data-cf-intro="load"
-      aria-label="Introduction"
+      aria-labelledby="hero-name"
       className="cf-host relative overflow-hidden"
     >
       <ContourField tone="paper" className="cf-mask-hero" />
-      <div className="wrap relative z-10 flex min-h-[100svh] flex-col pt-[88px] pb-6 lg:pt-[112px] lg:pb-12">
+      <div className="wrap relative z-10 flex flex-col pt-[88px] pb-12 md:min-h-[max(100svh,640px)] md:pt-[112px] md:pb-16">
         <Suspense fallback={null}>
           <ForCompany />
         </Suspense>
 
-        <h1 className="t-hero">
-          {LINES.map((line, i) => (
-            <span key={line} className="hl">
-              <span style={{ "--i": i } as React.CSSProperties}>{line}</span>
-            </span>
-          ))}
+        <h1 id="hero-name" className="t-name">
+          <span className="hl"><span style={{ "--i": 0 } as React.CSSProperties}>Sahil</span></span>{" "}
+          <span className="hl"><span style={{ "--i": 1 } as React.CSSProperties}>Dixit</span></span>
         </h1>
 
-        <DescentPath className="my-3 h-[104px] lg:absolute lg:right-12 lg:top-[12%] lg:my-0 lg:h-[30%] lg:w-[24%] xl:right-16" />
+        <DescentPath className="absolute right-[var(--gut)] top-[92px] h-[112px] w-[34%] md:top-auto md:bottom-[96px] md:h-[min(40svh,420px)] md:w-[36%] lg:w-[34%]" />
 
-        <p
-          className="t-meta enter-fade mb-4 text-center lg:absolute lg:top-[44%] lg:right-12 lg:mb-0 lg:max-w-[300px] lg:text-right text-balance xl:right-16"
-          style={{ animationDelay: "900ms" }}
-        >
-          <span className="hint-fine">Move to disturb the surface. Click to start a new descent.</span>
-          <span className="hint-touch">Tap to start a new descent.</span>
-        </p>
-
-        <BrowserFrame
-          src="/previews/vazaar-catalog.jpg"
-          w={1920}
-          h={1200}
-          alt="Vazaar catalog: 174 underwriting solutions with search, workflow and type filters."
-          url="vazaar-site.vercel.app/catalog"
-          sizes="(min-width:1024px) 52vw, 100vw"
-          eager
-          className="enter-print order-last mt-8 w-full lg:absolute lg:bottom-[-56px] lg:right-12 lg:order-none lg:mt-0 lg:w-[min(52%,calc(100%_-_696px),calc((100svh_-_400px)*1.44))] xl:right-16 xl:w-[min(52%,calc(100%_-_728px),calc((100svh_-_400px)*1.44))]"
-        />
-
-        <div className="mt-6 lg:mt-auto lg:max-w-[560px] lg:pt-10">
-          <p className="t-lead enter-fade max-w-[46ch] text-ink-2" style={{ animationDelay: "480ms" }}>
-            I&rsquo;m Sahil Dixit. I put AI models to work and build the checks that make them hold up. At Bank of
-            America, a governed Copilot workflow cut slide turnaround from hours to{" "}
-            <span className="answer" data-land>
-              about 15 minutes
-            </span>
-            . Next: an AI strategy role at a startup.
-          </p>
-
-          <div className="enter-fade mt-8 flex gap-3" style={{ animationDelay: "560ms" }}>
-            <a href="#work" className="btn btn-primary flex-1 sm:flex-none">
-              See the work
-              <ArrowDown aria-hidden className="nudge h-4 w-4" />
+        <div className="mt-6 md:mt-auto md:max-w-[52%] md:pt-12 xl:max-w-[620px]">
+          <p className="t-role enter-fade max-w-[30ch]" style={{ animationDelay: "360ms" }}>{profile.bio[0]}</p>
+          <dl className="enter-fade mt-5 grid grid-cols-[64px_1fr] items-baseline gap-x-3 gap-y-2.5 md:mt-8 md:grid-cols-[80px_1fr] md:gap-y-3" style={{ animationDelay: "440ms" }}>
+            <dt className="t-meta">Now</dt>
+            <dd className="text-ink">{now.title}, {now.company}</dd>
+            <dt className="t-meta">Result</dt>
+            <dd className="text-ink">
+              Cut slide turnaround from hours to <span className="answer" data-land>about 15 minutes</span> with a governed Copilot workflow.
+            </dd>
+            <dt className="t-meta">Next</dt>
+            <dd className="text-ink">An AI strategy role at a startup</dd>
+          </dl>
+          <div className="enter-fade mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-10" style={{ animationDelay: "520ms" }}>
+            <a href={`mailto:${profile.email}`} className="btn">
+              Email me <ArrowRight aria-hidden className="nudge h-4 w-4" />
             </a>
-            <a href={`mailto:${profile.email}`} className="btn btn-secondary flex-1 sm:flex-none">
-              Email me
-            </a>
+            <a href="/Sahil_Dixit_Resume.pdf" target="_blank" rel="noopener" className="act">Get my résumé (PDF)</a>
           </div>
+        </div>
 
-          <p className="t-meta enter-fade mt-6 max-w-[52ch]" style={{ animationDelay: "640ms" }}>
-            {CONTEXT}
+        <div className="absolute right-[var(--gut)] bottom-6 hidden items-center gap-5 md:flex">
+          <p className="t-meta">
+            <span className="hint-fine">Move to bend the surface. Click to start a new descent.</span>
+            <span className="hint-touch">Tap to start a new descent.</span>
           </p>
+          <MotionSwitch />
         </div>
       </div>
     </section>

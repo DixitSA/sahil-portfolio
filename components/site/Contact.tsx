@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { githubUrl, profile } from "@/content";
-import ContourField from "./ContourField";
-import DescentPath from "./DescentPath";
+import MotionSwitch from "./MotionSwitch";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -32,30 +31,25 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      data-cf-host
-      data-cf-intro="view"
-      className="on-field cf-host relative overflow-hidden pt-[88px] pb-10 lg:pt-36"
+      className="on-field pt-[var(--section-y)] pb-10"
     >
-      <ContourField tone="field" className="cf-mask-close" />
-      <div className="wrap relative z-10">
-        <h2 id="contact-title" className="t-mega max-w-[12ch]">
+      <div className="wrap">
+        <h2 id="contact-title" className="t-mega max-w-[14ch]">
           Open to AI strategy roles at startups
         </h2>
         <p className="t-lead mt-4">Based in Charlotte, NC. Email reaches me fastest.</p>
-
-        <DescentPath className="mt-6 h-[120px] lg:absolute lg:top-0 lg:right-12 lg:mt-0 lg:h-[46%] lg:w-[28%] xl:right-16" />
 
         <a
           href={`mailto:${profile.email}`}
           className="mt-8 inline-block max-w-full font-display text-[clamp(24px,6.4vw,96px)] leading-[1.1] font-bold tracking-[-0.02em] text-on-field [font-stretch:100%] hover:text-white lg:mt-14"
         >
-          <span className="answer answer--plain" data-land>
+          <span className="answer answer--plain">
             {profile.email}
           </span>
         </a>
 
         <div className="mt-12 flex flex-wrap items-center gap-3 lg:mt-16">
-          <button type="button" onClick={copy} className="btn btn-secondary">
+          <button type="button" onClick={copy} className="act inline-flex min-h-11 items-center">
             {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
             {copied ? "Copied" : "Copy email address"}
           </button>
@@ -93,12 +87,13 @@ export default function Contact() {
           </a>
         </div>
 
-        <footer className="t-meta mt-24 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-rule-field pt-6">
+        <footer className="t-meta mt-24 grid gap-4 border-t border-rule-field pt-6 md:grid-cols-[auto_1fr_auto_auto] md:items-center md:gap-8">
           <p>© {new Date().getFullYear()} Sahil Dixit</p>
           <p className="max-w-[60ch]">
-            The lines behind this page are a live loss surface; the path across it is gradient
-            descent, computed in your browser, and the red ring marks where it converged.
+            The contour lines at the top of this page are a live loss surface. The path across them
+            is gradient descent, computed in your browser; the red ring marks where it converged.
           </p>
+          <MotionSwitch />
           <a href="#main" className="link inline-flex min-h-[44px] items-center">
             Back to top
           </a>
