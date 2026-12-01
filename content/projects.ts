@@ -22,7 +22,7 @@ export const projects: Project[] = [
     role: "Built the whole funnel: free catalog, paid tier, accounts and analytics",
     tags: ["TypeScript", "Astro", "Supabase", "Stripe"],
     href: "https://vazaar-site.vercel.app",
-    // Repository is private, so no source link is shown.
+    repo: "https://github.com/DixitSA/Vazaar",
     preview: "/previews/vazaar-product.jpg",
     previewSize: { w: 1920, h: 1200 },
     caseStudy: {
