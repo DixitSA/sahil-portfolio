@@ -1,62 +1,68 @@
 import type { Project } from "./types";
 
 /**
- * Two featured projects carry full case studies. The remaining three are
- * plaintext rows: no case study, no screenshot.
+ * Featured projects get a large card and a case study. Listed projects are
+ * rows; a listed project may still carry a case study, in which case its row
+ * links to it.
+ *
+ * Featured set matches the 2026 resume: Vazaar and the MCP server, plus Kaal,
+ * which has a live engine demo on this site.
  */
 export const projects: Project[] = [
   {
-    slug: "axira",
-    name: "Axira",
+    slug: "vazaar",
+    name: "Vazaar",
     tier: "featured",
     status: "LIVE",
     summary:
-      "Multi-agent outreach automation. Three specialized LLM agents in one pipeline, running on ~$0 of infrastructure.",
-    tags: ["Python", "LLM agent orchestration", "Self-hosted Linux"],
-    // Added back at the owner's request. Flagged twice and worth repeating:
-    // this URL currently resolves to a Next.js/Prisma operations dashboard for
-    // trade businesses, not the Python multi-agent system described above. It
-    // is also the URL printed on the resume, so the two are at least
-    // consistent. Repoint both once the real source is public.
-    repo: "https://github.com/DixitSA/axira-lite",
+      "Research platform for commercial P&C underwriting software, researched with AI and checked before anything is published.",
+    result:
+      "A research corpus of 174 underwriting solutions from 153 companies, where AI drafts, a second model reviews and code decides what ships.",
+    answer: "174 underwriting solutions",
+    role: "Built the whole funnel: free catalog, paid tier, accounts and analytics",
+    tags: ["TypeScript", "Astro", "Supabase", "Stripe"],
+    href: "https://vazaar-site.vercel.app",
+    // Repository is private, so no source link is shown.
+    preview: "/previews/vazaar-product.jpg",
+    previewSize: { w: 1920, h: 1200 },
     caseStudy: {
       problem:
-        "Outreach breaks into three jobs that need different things from a model. Research rewards breadth and tolerates being wrong. Drafting rewards voice and cannot be wrong about facts. Follow-up rewards restraint. A single prompt doing all three does each one badly, and the failure is silent: the output still reads like English, so nothing alerts you that the research step hallucinated the premise the draft is built on.",
+        "Insurers buying underwriting software (submission intake, triage, document extraction, decision support) face a crowded market where every vendor page says roughly the same thing. A research product only helps if a buyer can tell which claims rest on evidence and which rest on marketing. AI makes the research faster, and it also makes it easy to publish confident claims that nobody checked.",
       sections: [
         {
-          heading: "Three agents, not one prompt",
+          heading: "Evidence and capability are scored separately",
           body: [
-            "The pipeline splits into a research agent, a drafting agent, and a follow-up agent. Each gets its own instructions, its own success criteria, and its own output shape.",
-            "The cost is real. Three agents means three points of failure, three sets of prompts to maintain, and handoff contracts between stages that a single prompt would not need. The payoff is that a bad research result is visible as a bad research result, before it becomes a confident, wrong email.",
+            "Each product carries separate capability, evidence and readiness scores, and there is deliberately no overall rating or buyer-fit ranking.",
+            "Collapsing them into one number would hide the thing a buyer most needs to know: whether a strong capability score is backed by independent sources or only by the vendor's own description.",
           ],
         },
         {
-          heading: "The approval gate is a product decision, not a safety blanket",
+          heading: "AI drafts. A deterministic gate publishes.",
           body: [
-            "Nothing sends without a human approving it. That caps throughput at the rate a person can read, which is the exact thing full autonomy would have removed.",
-            "It was the right trade for outreach specifically. The downside of a wrong send is not a retry, it is a burned contact and a reputation cost that does not reverse. Automation buys the drafting time, which was the expensive part. It does not buy the judgment.",
+            "Research drafting is AI-assisted and runs offline. A separate, lower-cost model reviews each draft as an independent judge, with at most two revision rounds, and a deterministic publication gate checks the recorded judgment before anything ships.",
+            "Agent approval is explicitly not treated as independent verification of a vendor's claims, and the shipped product makes no runtime model calls. It runs without an AI API key.",
           ],
         },
         {
-          heading: "A headless home server instead of a cloud bill",
+          heading: "Static where possible, private where it pays",
           body: [
-            "The orchestration runs on a headless Linux box on the home network. Marginal infrastructure cost is roughly $0, against a per-hour cloud instance that would have idled between runs.",
-            "This is a batch workload with no external users and no uptime obligation, so the usual arguments for managed hosting do not apply. The tradeoff is accepted honestly: no autoscaling, no managed failover, and recovery is manual. For a pipeline that runs on a schedule and has one operator, that is affordable.",
+            "The public catalog is a static Astro site with Pagefind search, built from data in Git. Five serverless endpoints handle assessment intake, analytics, the paid tier, Stripe webhooks and launch notifications.",
+            "Paid research (reports, scores, source lists) is served by an entitlement-checked API inside product pages and never shipped in static HTML or search data, so it cannot be scraped from the free site.",
           ],
         },
         {
-          heading: "Python because the work is glue",
+          heading: "A three-tier business model",
           body: [
-            "Most of the code is not model calls. It is parsing, retry handling, state between stages, and the plumbing that lets a stage fail without taking the run with it.",
-            "Python kept that layer short and kept the agent definitions readable as configuration rather than as framework ceremony.",
+            "Free: a searchable catalog with product overviews and vendor links. Intelligence: $49 a month introductory access to reports and scores, with email-code accounts, Supabase entitlements and Stripe checkout. Enterprise: a manual assessment request.",
+            "Contracts are typed with Zod, and scoring lives in a pure, deterministic rules package that can be tested in isolation.",
           ],
         },
       ],
       outcome: [
-        "3 specialized LLM agents running research, drafting, and follow-up in a single pipeline.",
-        "Human-in-the-loop approval gate on every outbound message. Zero unreviewed sends.",
-        "~$0 marginal infrastructure cost. Self-hosted on a headless home server.",
-        "Status: LIVE and in regular use.",
+        "Free research catalog live in production.",
+        "Research corpus of 174 underwriting solutions across 153 companies, each with source-linked evidence states.",
+        "Paid tier built end to end: accounts, entitlements, Stripe checkout and signed webhooks. Paid checkout opens after launch checks.",
+        "No runtime model dependency. The shipped product runs without an AI API key.",
       ],
     },
   },
@@ -66,7 +72,10 @@ export const projects: Project[] = [
     tier: "featured",
     status: "LIVE",
     summary:
-      "Vedic astrology decision app shipped to production web and iOS. Deterministic chart computation, 277 commits.",
+      "Vedic astrology decision app with a deterministic chart engine, live on the web and iOS.",
+    result:
+      "Shipped to the web and iOS from one codebase in 277 commits; identical inputs always produce identical output, verified by fixture-backed tests.",
+    answer: "277 commits",
     tags: ["Next.js", "TypeScript", "Python", "Capacitor"],
     href: "https://getkaal.com",
     repo: "https://github.com/DixitSA/kaal",
@@ -125,6 +134,114 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "mixxx-mcp",
+    name: "Mixxx MCP",
+    tier: "featured",
+    status: "BUILD",
+    summary:
+      "An MCP server that lets an LLM agent run multi-step DJ work in Mixxx, with job queuing and automated tests.",
+    result:
+      "33 narrow MCP tools let an LLM agent plan and run beat-timed transitions, and an evaluator checks each recording for clipping and harmonic clashes.",
+    answer: "33 narrow MCP tools",
+    role: "Created the MCP server",
+    tags: ["Python", "Model Context Protocol", "MIDI", "Audio analysis"],
+    // Repository is private, so no source link is shown.
+    caseStudy: {
+      problem:
+        "Letting a language model operate a live system is easy to demo and hard to trust. In a DJ set the cost of a wrong action is immediate and audible: a deck that loads, pauses or seeks while it is playing to a room. The agent has to plan and execute multi-step work, and the system has to make the dangerous actions hard to take by accident.",
+      sections: [
+        {
+          heading: "Many narrow tools, not one generic one",
+          body: [
+            "The server exposes 33 tools grouped by job: deck control, library and loading, analysis and matching, mashup and set planning, stems and lyrics, performance, audition and rating, and a single cancel.",
+            "A generic 'send a MIDI message' tool would have been smaller. Narrow tools make every call inspectable and every failure legible, which is what lets a person supervise an agent in real time.",
+          ],
+        },
+        {
+          heading: "A beat-timed job queue",
+          body: [
+            "The agent sends commands over a virtual MIDI port to a custom Mixxx controller mapping. Mixxx runs the resulting jobs against the deck playhead, so a transition lands on the beat rather than whenever the model's response happens to arrive.",
+            "The hardware controller keeps its stock mapping alongside, so the human never loses manual control.",
+          ],
+        },
+        {
+          heading: "Evaluate a plan before trusting it",
+          body: [
+            "A record-and-evaluate tool captures a transition and flags clipping, level jumps, silence, misaligned kicks, stacked bass, mud and harmonic smear.",
+            "Operating rules sit in the tool contract: never load, pause or seek an audible deck unless asked, and audition only on request.",
+          ],
+        },
+        {
+          heading: "Tested without the real application",
+          body: [
+            "Scheduler and bridge tests run against a fake Mixxx engine, and the evaluator is tested on synthetic audio, so the timing logic is verified without a DJ setup attached.",
+          ],
+        },
+      ],
+      outcome: [
+        "33 MCP tools covering deck control, analysis, mashup planning, stems, performance and evaluation.",
+        "Beat-timed job queue that executes multi-step transitions against the live playhead.",
+        "Automated recording evaluation for clipping, level jumps, kick alignment and harmonic clashes.",
+        "Test suite against a fake Mixxx engine and synthetic audio.",
+      ],
+    },
+  },
+  {
+    slug: "quant-lab",
+    name: "Quant Lab",
+    tier: "featured",
+    status: "BUILD",
+    summary:
+      "A self-hosted research and paper-trading system for Kraken BTC/USD that only trusts a strategy after it beats cash and passive BTC on frozen, hashed data, after costs.",
+    result: "Replayed 720 frozen candles twice and got the same trade digest both times.",
+    answer: "same trade digest",
+    role: "Built the research pipeline, the paper-trading guards and the evidence ledger",
+    tags: ["Python", "Freqtrade", "SQLite", "Docker Compose", "systemd"],
+    repo: "https://github.com/DixitSA/quant-lab",
+    preview: "/previews/quant-lab-scorecard.png",
+    previewSize: { w: 1600, h: 990 },
+    caseStudy: {
+      problem:
+        "Most trading backtests can't be trusted twice: inputs drift, costs get left out, and failed ideas quietly disappear. A strategy that looks good once has usually just been fitted to one window. The system had to make every result reproducible, compare it against doing nothing, and keep the losers on the record.",
+      sections: [
+        {
+          heading: "Freeze the inputs, then replay them",
+          body: [
+            "Each capture validates hourly Kraken candles, drops the candle still forming, and hashes both the raw response and the normalized data.",
+            "The first smoke test replayed 720 frozen candles twice with caching disabled. Both runs produced the same trade digest and nine closed trades, with a simulated loss of $20.49 after 0.80% fees per side.",
+          ],
+        },
+        {
+          heading: "Beat cash and passive BTC, after costs",
+          body: [
+            "Experiments are preregistered with their acceptance criteria before they run, and every result is measured against cash and a stake-matched passive BTC position, under modeled fees and adverse execution.",
+            "In the 2025 Donchian validation, widening the entry window from 20 to 72 hours cut trades from 108 to 48. The challenger returned −2.19% against −5.30% for the control and −0.13% for passive BTC plus cash, so it was rejected. The final holdout stayed unused.",
+          ],
+        },
+        {
+          heading: "AI proposes, a second model judges, neither trades",
+          body: [
+            "The backtests and forward research run without an LLM or API credentials. Only when the research library is exhausted does a bounded model call propose a declarative research rule, and a second model independently judges the proposal.",
+            "Review has no authority to place orders. Paper workers require dry-run mode with empty exchange credentials, and each strategy trades from its own simulated $1,000 wallet.",
+          ],
+        },
+        {
+          heading: "Rejected experiments stay on the record",
+          body: [
+            "A research ledger links lessons to experiment records by SHA-256 and checks new proposals against inputs that were already evaluated, so a failed idea can't be quietly retried as new.",
+            "48 automated tests cover the paper guards, the strategies and the research state machine, and they run from a fresh clone without market data or credentials.",
+          ],
+        },
+      ],
+      outcome: [
+        "Same frozen inputs, same trade digest: 720 candles replayed twice, nine trades each run.",
+        "A preregistered challenger rejected on the evidence: −2.19% versus −0.13% for passive BTC plus cash, after costs.",
+        "3 strategies paper-trading from independent simulated $1,000 wallets, with heartbeat checks.",
+        "48 automated tests that run from a fresh clone with no credentials.",
+      ],
+    },
+  },
+  {
     slug: "vibequeue",
     name: "VibeQueue",
     tier: "listed",
@@ -132,6 +249,7 @@ export const projects: Project[] = [
     summary:
       "Bar patrons queue songs to a venue's Spotify from their own phone. No app install.",
     tags: ["Next.js", "Firebase", "Spotify API"],
+    href: "https://vibequeue-one.vercel.app",
     repo: "https://github.com/DixitSA/VibeQueue",
   },
   {
@@ -142,6 +260,7 @@ export const projects: Project[] = [
     summary:
       "Fleet management with real-time vehicle tracking and driver compliance monitoring.",
     tags: ["Next.js", "Fastify", "PostgreSQL", "WebSocket"],
+    href: "https://manifest-omega-eight.vercel.app",
     repo: "https://github.com/DixitSA/MANIFEST",
   },
   {
@@ -155,13 +274,16 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects: Project[] = projects.filter(
-  (project) => project.tier === "featured"
-);
+const FEATURED_ORDER = ["vazaar", "quant-lab", "kaal", "mixxx-mcp"];
 
-export const listedProjects: Project[] = projects.filter(
-  (project) => project.tier === "listed"
-);
+export const featuredProjects: Project[] = projects
+  .filter((project) => project.tier === "featured")
+  .sort((a, b) => FEATURED_ORDER.indexOf(a.slug) - FEATURED_ORDER.indexOf(b.slug));
+
+/** Projects that have a case study page under /work/[slug]. */
+export const caseStudyProjects: Project[] = projects.filter((project) => project.caseStudy);
+
+export const listedProjects: Project[] = projects.filter((project) => project.tier === "listed");
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

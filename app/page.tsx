@@ -1,14 +1,24 @@
-/**
- * "/" is the bare desktop. Nothing renders on the wallpaper.
- *
- * macOS does not show a document on login, and the profile panel that used to
- * sit here was the single thing keeping this from reading as an operating
- * system. The content it carried lives on /about, which is one click away in
- * the dock, the menu bar, and the desktop icons.
- *
- * Crawlability is handled by the hidden navigation in Desktop.tsx plus
- * sitemap.ts and the JSON-LD graph, since this route now emits no prose.
- */
+import type { Metadata } from "next";
+import Hero from "@/components/site/Hero";
+import Work from "@/components/site/Work";
+import Experience from "@/components/site/Experience";
+import About from "@/components/site/About";
+import Contact from "@/components/site/Contact";
+
+export const metadata: Metadata = {
+  title: { absolute: "Sahil Dixit · Applied AI strategy" },
+  openGraph: { title: "Sahil Dixit · Applied AI strategy" },
+  twitter: { title: "Sahil Dixit · Applied AI strategy" },
+};
+
 export default function Page() {
-  return null;
+  return (
+    <>
+      <Hero />
+      <Work />
+      <Experience />
+      <About />
+      <Contact />
+    </>
+  );
 }
