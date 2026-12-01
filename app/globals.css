@@ -3,7 +3,7 @@
 @theme {
   --color-paper: #ffffff; --color-sheet: #f6f6f4; --color-ink: #0f0f0e; --color-ink-2: #3a3936; --color-ink-3: #5e5c57;
   --color-rule: rgba(15,15,14,.12); --color-rule-strong: rgba(15,15,14,.26);
-  --color-field: #0f0f0e; --color-on-field: #f2f1ed; --color-on-field-2: #aba79f; --color-rule-field: rgba(242,241,237,.16);
+  --color-field: #0f0f0e; --color-on-field: #f2f1ed; --color-on-field-2: #bdb9b1; --color-rule-field: rgba(242,241,237,.16);
   --color-mark: #b8360f; --color-mark-on-field: #ff7a4d;
   --font-display: var(--font-hubot), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
@@ -15,12 +15,13 @@
 
 @layer base {
 :root { color-scheme: light; }
-html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; scroll-padding-top: 112px; scrollbar-color: var(--color-ink-3) var(--color-paper); }
-@media (min-width: 768px) { html { scroll-padding-top: 64px; } }
+html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; scrollbar-color: var(--color-ink-3) var(--color-paper); }
+header { transition: transform calc(240ms * var(--motion-scale)) var(--ease-ui); }
+header[data-hidden] { transform: translateY(-100%); }
 body { background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-sans); font-size: var(--body-size); line-height: 1.6; overflow-x: clip; caret-color: var(--color-mark); }
 @media (min-width: 640px) { body { font-size: calc(var(--body-size) + 1px); } }
 @media (prefers-reduced-motion: no-preference) { html:not([data-motion="off"]) { scroll-behavior: smooth; } }
-p, li { text-wrap: pretty; }
+p, li, dd { text-wrap: pretty; }
 ::selection { background: var(--color-mark); color: var(--color-paper); }
 :focus-visible { outline: 2px solid var(--color-mark); outline-offset: 2px; border-radius: 4px; }
 .on-field :focus-visible { outline-color: var(--color-mark-on-field); }
@@ -74,6 +75,7 @@ p, li { text-wrap: pretty; }
 .switch-track::after { content: ""; position: absolute; top: 1.5px; left: 1.5px; width: 12px; height: 12px; border-radius: 6px; background: currentColor; transition: transform 180ms var(--ease-ui); }
 [aria-checked="true"] .switch-track::after { transform: translateX(14px); }
 .bg-contours :is(h1,h2,h3,h4,p,li,dt,dd,span,a):not(.btn, .btn *), .halo:not(.btn, .btn *) { text-shadow: 0 0 2px var(--color-paper), 0 0 6px var(--color-paper), 0 0 12px var(--color-paper); }
+.btn, .btn * { text-shadow: none; }
 html[data-motion="off"] :is(.act,.link)::after, html[data-motion="off"] :is(.act,.link) { transition: none; }
 .hint-touch { display: none; }
 @media (pointer: coarse) { .hint-fine { display: none; } .hint-touch { display: inline; } }
@@ -92,6 +94,12 @@ html[data-motion="off"] :is(.act,.link)::after, html[data-motion="off"] :is(.act
 :is(.act,.link):is(:hover,:focus-visible) { background-size: 100% 1.5px, 100% 1.5px; }
 :is(.act,.link):is(:hover,:focus-visible)::after { scale: 1; opacity: 1; }
 :is(.act,.link):focus-visible { outline: 2px solid var(--color-mark); outline-offset: 4px; }
+.link-row { position: relative; background: linear-gradient(var(--color-mark) 0 0) left bottom / 0 1.5px no-repeat; transition: background-size calc(320ms * var(--motion-scale)) var(--ease-enter); }
+.link-row::after { content: ""; position: absolute; right: 0; bottom: -3px; width: 7px; height: 7px; box-sizing: border-box; border: 1.5px solid var(--color-mark); border-radius: 50%; scale: .4; opacity: 0; transition: scale calc(160ms * var(--motion-scale)) var(--ease-enter) calc(240ms * var(--motion-scale)), opacity calc(160ms * var(--motion-scale)) calc(240ms * var(--motion-scale)); }
+.link-row svg:last-child { transition: translate calc(320ms * var(--motion-scale)) var(--ease-enter); }
+.link-row:is(:hover,:focus-visible) { background-size: 100% 1.5px; }
+.link-row:is(:hover,:focus-visible)::after { scale: 1; opacity: 1; }
+.link-row:is(:hover,:focus-visible) svg:last-child { translate: 10px 0; }
 :is(.act,.link) svg { transition: translate 150ms var(--ease-ui); }
 @media (prefers-reduced-motion: no-preference) { html:not([data-motion="off"]) :is(.act,.link):is(:hover,:focus-visible) svg { translate: 3px; } :is(.act,.link):is(:hover,:focus-visible) svg.lucide-arrow-up-right { translate: 2px -2px; } }
 .btn:active { transform: translateY(.5px); transition-duration: 90ms; }

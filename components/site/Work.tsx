@@ -79,20 +79,19 @@ function Links({ project, className = "" }: { project: Project; className?: stri
   );
 }
 
-function Title({ project, className, morph }: { project: Project; className: string; morph?: boolean }) {
-  const h = <h3 className={className}>{project.name}</h3>;
-  return morph ? <ViewTransition name={`title-${project.slug}`} share="title-morph">{h}</ViewTransition> : h;
+function Title({ project, className }: { project: Project; className: string }) {
+  return (
+    <ViewTransition name={`title-${project.slug}`} share="title-morph">
+      <h3 className={className}>{project.name}</h3>
+    </ViewTransition>
+  );
 }
 
 function MoreRow({ project }: { project: Project }) {
   const arrow = project.caseStudy ? "right" : project.href ? "up" : null;
   const label = project.caseStudy ? "Read the case study" : project.href ? "Visit the live site" : "In build";
   const name = (
-    <span
-      className={`font-display text-[clamp(22px,1.4vw+12px,32px)] font-[650] leading-tight text-ink underline decoration-1 underline-offset-[6px] ${
-        arrow ? "decoration-transparent group-hover:decoration-ink" : "decoration-transparent"
-      } transition-[text-decoration-color] duration-150`}
-    >
+    <span className="font-display text-[clamp(22px,1.4vw+12px,32px)] font-[650] leading-tight text-ink">
       {project.name}
     </span>
   );
@@ -102,8 +101,8 @@ function MoreRow({ project }: { project: Project }) {
       <span className="max-w-[60ch] text-ink-2">{project.summary}</span>
       <span className="t-meta flex items-center gap-1.5 text-ink! md:justify-end">
         {label}
-        {arrow === "right" && <ArrowRight aria-hidden className="nudge h-4 w-4" />}
-        {arrow === "up" && <ArrowUpRight aria-hidden className="nudge h-4 w-4" />}
+        {arrow === "right" && <ArrowRight aria-hidden className="h-4 w-4" />}
+        {arrow === "up" && <ArrowUpRight aria-hidden className="h-4 w-4" />}
       </span>
     </>
   );
@@ -111,14 +110,14 @@ function MoreRow({ project }: { project: Project }) {
 
   if (project.caseStudy) {
     return (
-      <Link href={`/work/${project.slug}`} className={`group ${cls}`}>
+      <Link href={`/work/${project.slug}`} className={`link-row ${cls}`}>
         {body}
       </Link>
     );
   }
   if (project.href) {
     return (
-      <a href={project.href} target="_blank" rel="noopener noreferrer" className={`group ${cls}`}>
+      <a href={project.href} target="_blank" rel="noopener noreferrer" className={`link-row ${cls}`}>
         {body}
       </a>
     );
@@ -141,7 +140,7 @@ export default function Work() {
 
         <article className="mt-12 border-t border-rule pt-8 lg:mt-20 lg:pt-10">
           <div className="grid items-end gap-6 lg:grid-cols-12">
-            <Title project={vazaar} className="t-plate lg:col-span-7" morph />
+            <Title project={vazaar} className="t-plate lg:col-span-7" />
             <Facts project={vazaar} className="lg:col-span-4 lg:col-start-9" />
           </div>
           <div className="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-x-6">

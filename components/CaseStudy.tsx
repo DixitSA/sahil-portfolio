@@ -75,7 +75,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   ).filter(([, v]) => v);
 
   return (
-    <div className="pt-[140px] pb-24 md:pt-[96px] lg:pt-[120px]">
+    <div className="pt-[88px] pb-24 md:pt-[96px] lg:pt-[120px]">
       <article className="wrap">
         <Link href="/#work" className="link mb-10 inline-flex min-h-11 items-center gap-2">
           <ArrowLeft size={16} aria-hidden />
@@ -86,7 +86,7 @@ export default function CaseStudy({ project }: { project: Project }) {
           <ViewTransition name={`title-${project.slug}`} share="title-morph">
             <h1 className="t-hero-cs break-words">{project.name}</h1>
           </ViewTransition>
-          <p className="t-lead mt-4 max-w-[52ch] text-ink-2">{project.summary}</p>
+          <p className="t-lead mt-6 max-w-[52ch] text-ink-2">{project.summary}</p>
           <section aria-labelledby="tldr" className="mt-8 border-y border-rule py-6 lg:mt-12 lg:py-8">
             <h2 id="tldr" className="t-result">TL;DR</h2>
             <dl
@@ -236,14 +236,12 @@ export default function CaseStudy({ project }: { project: Project }) {
           {next && next.slug !== project.slug && (
             <Link
               href={`/work/${next.slug}`}
-              className="group block min-h-11 border-t border-rule pt-10"
+              className="link-row block min-h-11 border-t border-rule pt-10"
             >
               <span className="t-meta block">Next case study</span>
               <span className="mt-3 flex items-end justify-between gap-6">
-                <span className="t-mega break-words underline decoration-transparent decoration-2 [text-underline-offset:.12em] transition-transform duration-[calc(280ms*var(--motion-scale))] group-hover:translate-x-1 group-hover:decoration-ink group-focus-visible:translate-x-1 motion-reduce:translate-x-0!">
-                  {next.name}
-                </span>
-                <ArrowRight aria-hidden className="mb-2 h-8 w-8 shrink-0 text-ink transition-transform duration-[calc(280ms*var(--motion-scale))] group-hover:translate-x-2 group-focus-visible:translate-x-2 motion-reduce:translate-x-0!" />
+                <span className="t-mega break-words">{next.name}</span>
+                <ArrowRight aria-hidden className="mb-2 h-8 w-8 shrink-0 text-ink" />
               </span>
             </Link>
           )}

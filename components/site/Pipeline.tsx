@@ -77,7 +77,7 @@ export default function Pipeline({ nodes, sequence: seq, loop, label }: Pipeline
                 } ${on ? (node.gate ? "bg-mark" : "bg-ink border-ink") : "bg-sheet"}`}
               />
             </div>
-            <div className="relative min-w-0 max-w-[520px]">
+            <div className="relative -mx-2 min-w-0 max-w-[520px] rounded-[4px] bg-[var(--color-sheet)] px-2">
               <p className={`text-[17px] leading-6 font-semibold text-ink`}>{node.name}</p>
               <p className={`mt-0.5 text-[15px] leading-[22px] text-ink-2`}>{node.sub}</p>
               {isLast && loop && (

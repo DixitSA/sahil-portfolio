@@ -16,7 +16,7 @@ export default function Hero() {
       className="cf-host relative overflow-hidden"
     >
       <ContourField className="cf-mask-hero" />
-      <div className="wrap relative z-10 flex flex-col pt-[132px] pb-12 max-[359px]:pt-[120px] md:min-h-[max(100svh,640px)] md:pt-[112px] md:pb-16">
+      <div className="wrap relative z-10 flex flex-col pt-[88px] pb-12 max-[359px]:pt-[76px] md:min-h-[max(100svh,640px)] md:pt-[112px] md:pb-16">
         <Suspense fallback={null}>
           <ForCompany />
         </Suspense>
@@ -26,9 +26,9 @@ export default function Hero() {
           <span className="hl"><span style={{ "--i": 1 } as React.CSSProperties}>Dixit</span></span>
         </h1>
 
-        <DescentPath className="absolute right-[calc(var(--gut)+8px)] top-[136px] h-[112px] w-[30%] md:top-auto md:bottom-[96px] md:h-[min(40svh,420px)] md:w-[36%] lg:w-[34%]" />
+        <DescentPath className="absolute right-[calc(var(--gut)+8px)] top-[92px] h-[112px] w-[30%] md:bottom-[96px] md:top-[calc(112px+.88*clamp(96px,min(13.2vw,24svh),212px))] md:h-auto md:w-[36%] lg:w-[34%]" />
 
-        <div className="mt-6 max-[359px]:mt-4 md:mt-auto md:max-w-[52%] md:pt-12 xl:max-w-[620px]">
+        <div className="mt-6 max-[359px]:mt-4 md:mt-24 md:max-w-[52%] xl:max-w-[620px]">
           <p className="t-role enter-fade max-w-[30ch]" style={{ animationDelay: "360ms" }}>{profile.bio[0]}</p>
           <dl className="enter-fade mt-5 max-[359px]:mt-3 grid grid-cols-[64px_1fr] items-baseline gap-x-3 gap-y-2.5 max-[359px]:gap-y-1.5 md:mt-8 md:grid-cols-[80px_1fr] md:gap-y-3" style={{ animationDelay: "440ms" }}>
             <dt className="t-meta !text-ink-2">Now</dt>
@@ -49,7 +49,7 @@ export default function Hero() {
         </div>
 
         <div className="absolute right-[var(--gut)] bottom-6 hidden items-center gap-5 md:flex">
-          <p className="t-meta halo bg-paper/85 px-2 py-1">
+          <p className="t-meta halo">
             A loss surface. The line is gradient descent.{" "}
             <span className="hint-fine">Move to bend the surface. Click to start a new descent.</span>
             <span className="hint-touch">Tap to start a new descent.</span>

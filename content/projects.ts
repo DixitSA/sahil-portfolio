@@ -198,6 +198,8 @@ export const projects: Project[] = [
     role: "Built the research pipeline, the paper-trading guards and the evidence ledger",
     tags: ["Python", "Freqtrade", "SQLite", "Docker Compose", "systemd"],
     repo: "https://github.com/DixitSA/quant-lab",
+    preview: "/previews/quant-lab-scorecard.png",
+    previewSize: { w: 1600, h: 990 },
     caseStudy: {
       problem:
         "Most trading backtests can't be trusted twice: inputs drift, costs get left out, and failed ideas quietly disappear. A strategy that looks good once has usually just been fitted to one window. The system had to make every result reproducible, compare it against doing nothing, and keep the losers on the record.",
